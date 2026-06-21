@@ -1,0 +1,14 @@
+/* ============================================================================
+   Note node  ·  root class: .note-node
+   Edit here to restyle ONLY the Note node. Shared chrome: nodeBase.css.
+   ============================================================================ */
+
+.note-node {
+  /* Override just this node's accent color if you want: */
+  /* --node-accent: #475569; */
+}
+
+/* Examples (uncomment + tweak) — e.g. a sticky-note look:
+.note-node                  { background: #fffbeb; }
+.note-node .vs-node__header { background: #fef3c7; }
+*/

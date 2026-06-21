@@ -1,0 +1,111 @@
+/* ============================================================================
+   nodeBase.css — shared chrome for EVERY node card.
+   This is the common skeleton (rail + header + body + fields + handles) that
+   the BaseNode component renders. Per-node tweaks live in that node's own file
+   (e.g. css/textNode.css), scoped under its root class (e.g. .text-node).
+   Global theme tokens (--vs-*) live in index.css :root.
+   ============================================================================ */
+
+/* ---- Card ---- */
+.vs-node {
+  position: relative;
+  min-width: 220px;
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-border);
+  border-radius: var(--vs-radius);
+  box-shadow: var(--vs-shadow);
+  font-size: 12px;
+  color: var(--vs-ink);
+  overflow: visible; /* let handle labels sit outside the card edge */
+}
+.vs-node.selected,
+.react-flow__node.selected .vs-node {
+  border-color: var(--node-accent);
+  box-shadow: var(--vs-shadow-lg);
+}
+
+/* ---- Colored left rail (signature element) ---- */
+.vs-node__rail {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px; background: var(--node-accent);
+  border-radius: var(--vs-radius) 0 0 var(--vs-radius);
+}
+
+/* ---- Header (tinted with the node's accent) ---- */
+.vs-node__header {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 10px 9px 16px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--node-accent);
+  background: color-mix(in srgb, var(--node-accent) 9%, white);
+  border-bottom: 1px solid color-mix(in srgb, var(--node-accent) 14%, var(--vs-border));
+  border-radius: var(--vs-radius) var(--vs-radius) 0 0;
+}
+.vs-node__icon  { display: inline-flex; }
+.vs-node__title { flex: 1; letter-spacing: -0.01em; }
+.vs-node__delete {
+  border: none; background: transparent; cursor: pointer;
+  font-size: 17px; line-height: 1; color: var(--vs-ink-3);
+  padding: 0 2px; border-radius: 4px;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+.vs-node__delete:hover { color: #ef4444; background: #fef2f2; }
+
+/* ---- Body ---- */
+.vs-node__body {
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 11px 12px 12px 16px;
+}
+.vs-node__hint { margin: 0; color: var(--vs-ink-2); line-height: 1.45; }
+
+/* ---- Fields (inputs / selects / textarea) ---- */
+.vs-field { display: flex; flex-direction: column; gap: 4px; }
+.vs-field__label {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--vs-ink-3);
+}
+.vs-field__control {
+  width: 100%;
+  border: 1px solid var(--vs-border-strong);
+  border-radius: var(--vs-radius-sm);
+  padding: 6px 8px;
+  font-size: 12px;
+  font-family: var(--vs-font-ui);
+  color: var(--vs-ink);
+  background: var(--vs-surface);
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.vs-field__control:focus {
+  border-color: var(--node-accent, var(--vs-brand));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--node-accent, var(--vs-brand)) 18%, transparent);
+}
+select.vs-field__control { cursor: pointer; }
+textarea.vs-field__control { resize: vertical; line-height: 1.5; }
+
+/* ---- Handles + labels ----
+   The compound .react-flow__handle.vs-handle selector beats the library's
+   own .react-flow__handle styles without !important. */
+.react-flow__handle.vs-handle {
+  width: 10px;
+  height: 10px;
+  background: var(--node-accent);
+  border: 2px solid var(--vs-surface);
+  box-shadow: var(--vs-shadow-sm);
+}
+.react-flow__handle.vs-handle:hover {
+  background: color-mix(in srgb, var(--node-accent) 70%, black);
+}
+.vs-handle__label {
+  position: absolute;
+  transform: translateY(-50%);
+  font-family: var(--vs-font-mono);
+  font-size: 10px;
+  color: var(--vs-ink-2);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.vs-handle__label--left  { right: calc(100% + 7px); text-align: right; }
+.vs-handle__label--right { left:  calc(100% + 7px); }

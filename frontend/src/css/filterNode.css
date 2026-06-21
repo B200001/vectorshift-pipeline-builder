@@ -1,0 +1,13 @@
+/* ============================================================================
+   Filter node  ·  root class: .filter-node
+   Edit here to restyle ONLY the Filter node. Shared chrome: nodeBase.css.
+   ============================================================================ */
+
+.filter-node {
+  /* Override just this node's accent color if you want: */
+  /* --node-accent: #059669; */
+}
+
+/* Examples (uncomment + tweak):
+.filter-node .vs-field__control { font-family: var(--vs-font-mono); }
+*/

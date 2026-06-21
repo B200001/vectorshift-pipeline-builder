@@ -1,0 +1,13 @@
+/* ============================================================================
+   Math node  ·  root class: .math-node
+   Edit here to restyle ONLY the Math node. Shared chrome: nodeBase.css.
+   ============================================================================ */
+
+.math-node {
+  /* Override just this node's accent color if you want: */
+  --node-accent: #059669;
+}
+
+/* Examples (uncomment + tweak):
+.math-node .vs-field__control { font-family: var(--vs-font-mono); }
+*/

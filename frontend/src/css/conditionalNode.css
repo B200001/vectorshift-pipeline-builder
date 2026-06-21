@@ -1,0 +1,13 @@
+/* ============================================================================
+   Conditional node  ·  root class: .conditional-node
+   Edit here to restyle ONLY the Conditional node. Shared chrome: nodeBase.css.
+   ============================================================================ */
+
+.conditional-node {
+  /* Override just this node's accent color if you want: */
+  /* --node-accent: #059669; */
+}
+
+/* Examples (uncomment + tweak):
+.conditional-node .vs-node__hint { color: var(--vs-ink-3); }
+*/

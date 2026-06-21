@@ -1,0 +1,13 @@
+/* ============================================================================
+   Output node  ·  root class: .output-node
+   Edit here to restyle ONLY the Output node. Shared chrome: nodeBase.css.
+   ============================================================================ */
+
+.output-node {
+  /* Override just this node's accent color if you want: */
+  /* --node-accent: #2563eb; */
+}
+
+/* Examples (uncomment + tweak):
+.output-node .vs-node__body { gap: 12px; }
+*/

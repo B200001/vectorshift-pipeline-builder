@@ -1,0 +1,14 @@
+/* ============================================================================
+   LLM node  ·  root class: .llm-node
+   Edit here to restyle ONLY the LLM node. Shared chrome: nodeBase.css.
+   ============================================================================ */
+
+.llm-node {
+  /* Override just this node's accent color if you want: */
+  /* --node-accent: #7c3aed; */
+}
+
+/* Examples (uncomment + tweak):
+.llm-node                  { min-width: 240px; }
+.llm-node .vs-node__hint   { font-style: italic; }
+*/

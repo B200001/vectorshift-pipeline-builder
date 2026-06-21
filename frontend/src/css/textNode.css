@@ -1,0 +1,34 @@
+/* ============================================================================
+   Text node  ·  root class: .text-node
+   Edit anything here to restyle ONLY the Text node. Shared card chrome lives in
+   nodeBase.css; theme tokens live in index.css :root.
+   ============================================================================ */
+
+/* Give this node its own accent independently of the category token: */
+/* .text-node { --node-accent: #475569; } */
+
+/* Auto-resizing text area (height is driven by the node's JS effect). */
+.text-node__input {
+  font-family: var(--vs-font-mono);
+  font-size: 12px;
+  resize: none;        /* height is set programmatically from scrollHeight */
+  overflow: hidden;    /* no scrollbar flash while measuring */
+  min-height: 38px;
+}
+
+/* Detected {{ variables }}, mirrored by the input handles on the left edge. */
+.text-node__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.text-node__chip {
+  font-family: var(--vs-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--node-accent, var(--vs-brand));
+  background: color-mix(in srgb, var(--node-accent, var(--vs-brand)) 12%, white);
+  border: 1px solid color-mix(in srgb, var(--node-accent, var(--vs-brand)) 30%, transparent);
+  padding: 2px 7px;
+  border-radius: 999px;
+}

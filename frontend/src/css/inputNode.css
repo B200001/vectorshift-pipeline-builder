@@ -1,0 +1,14 @@
+/* ============================================================================
+   Input node  ·  root class: .input-node
+   Edit here to restyle ONLY the Input node. Shared chrome: nodeBase.css.
+   ============================================================================ */
+
+.input-node {
+  /* Override just this node's accent color if you want: */
+  --node-accent: #2563eb;
+}
+
+/* Examples (uncomment + tweak):
+.input-node              { min-width: 240px; }
+.input-node .vs-node__header { letter-spacing: .02em; }
+*/

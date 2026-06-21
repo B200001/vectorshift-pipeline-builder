@@ -1,0 +1,14 @@
+/* ============================================================================
+   API node  ·  root class: .api-node
+   Edit here to restyle ONLY the API node. Shared chrome: nodeBase.css.
+   ============================================================================ */
+
+.api-node {
+  /* Override just this node's accent color if you want: */
+  /* --node-accent: #d97706; */
+}
+
+/* Examples (uncomment + tweak):
+.api-node                       { min-width: 260px; }
+.api-node textarea.vs-field__control { font-family: var(--vs-font-mono); }
+*/

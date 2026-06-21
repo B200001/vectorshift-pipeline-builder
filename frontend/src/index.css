@@ -1,0 +1,265 @@
+/* ============================================================================
+   VectorShift Pipeline Builder — global stylesheet
+   This file owns: theme tokens (:root), the reset, category-accent theming,
+   the app shell (header/brand), the Submit button, the toolbar/palette, and
+   the ReactFlow chrome (canvas/controls/minimap/edges).
+
+   Node styling is split out per node:
+     • src/css/nodeBase.css  — shared card chrome (header/body/fields/handles)
+     • src/css/<node>.css    — one file per node, scoped to its root class
+                               (.text-node, .input-node, …) for easy editing.
+   ============================================================================ */
+
+:root {
+  /* ---- Surfaces ---- */
+  --vs-bg:           #eef1f8;   /* app background behind the canvas */
+  --vs-surface:      #ffffff;   /* cards, header, chips */
+  --vs-surface-2:    #f4f6fb;   /* subtle inset panels */
+  --vs-border:       #e2e8f0;
+  --vs-border-strong:#cbd5e1;
+
+  /* ---- Ink (text) ---- */
+  --vs-ink:          #0f172a;
+  --vs-ink-2:        #475569;
+  --vs-ink-3:        #94a3b8;
+
+  /* ---- Brand ---- */
+  --vs-brand:        #4f46e5;
+  --vs-brand-2:      #a855f7;
+  --vs-brand-ink:    #ffffff;
+
+  /* ---- Category accents (single source of truth for node families) ---- */
+  --vs-cat-io:          #2563eb;
+  --vs-cat-llm:         #7c3aed;
+  --vs-cat-data:        #059669;
+  --vs-cat-integration: #d97706;
+  --vs-cat-text:        #475569;
+
+  /* ---- Radius ---- */
+  --vs-radius-sm: 6px;
+  --vs-radius:    10px;
+  --vs-radius-lg: 14px;
+
+  /* ---- Shadows ---- */
+  --vs-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --vs-shadow:    0 4px 14px rgba(15, 23, 42, 0.08);
+  --vs-shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.14);
+
+  /* ---- Type ---- */
+  --vs-font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --vs-font-ui:      'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --vs-font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--vs-font-ui);
+  color: var(--vs-ink);
+  background: var(--vs-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code { font-family: var(--vs-font-mono); }
+
+/* Visible keyboard focus everywhere, but not on mouse clicks. */
+:focus-visible {
+  outline: 2px solid var(--vs-brand);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Category accents (token → --node-accent)
+   Both node cards AND toolbar chips carry the .vs-node--<category> class, so a
+   single --vs-cat-* token re-skins both. The card visuals themselves live in
+   css/nodeBase.css; per-node tweaks live in css/<node>.css.
+   ============================================================================ */
+.vs-node--io          { --node-accent: var(--vs-cat-io); }
+.vs-node--llm         { --node-accent: var(--vs-cat-llm); }
+.vs-node--data        { --node-accent: var(--vs-cat-data); }
+.vs-node--integration { --node-accent: var(--vs-cat-integration); }
+.vs-node--text        { --node-accent: var(--vs-cat-text); }
+
+/* ============================================================================
+   App shell
+   ============================================================================ */
+.vs-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.vs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 58px;
+  padding: 0 20px;
+  background: var(--vs-surface);
+  border-bottom: 1px solid var(--vs-border);
+  box-shadow: var(--vs-shadow-sm);
+  z-index: 5;
+}
+
+.vs-brand { display: flex; align-items: center; gap: 10px; }
+.vs-brand__mark { display: block; border-radius: 7px; }
+.vs-brand__word {
+  font-family: var(--vs-font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--vs-ink);
+}
+.vs-brand__sub {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vs-ink-3);
+  padding-left: 10px;
+  margin-left: 4px;
+  border-left: 1px solid var(--vs-border);
+}
+
+/* ============================================================================
+   Submit button
+   ============================================================================ */
+.vs-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font-family: var(--vs-font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vs-brand-ink);
+  background: linear-gradient(135deg, var(--vs-brand), var(--vs-brand-2));
+  border: none;
+  border-radius: var(--vs-radius);
+  box-shadow: var(--vs-shadow-sm);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.vs-submit:hover:not(:disabled) { box-shadow: var(--vs-shadow); filter: brightness(1.04); }
+.vs-submit:active:not(:disabled) { transform: translateY(1px); }
+.vs-submit:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.3); }
+
+.vs-submit__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  display: none;
+}
+.vs-submit--loading .vs-submit__spinner { display: inline-block; animation: vs-spin 0.7s linear infinite; }
+
+@keyframes vs-spin { to { transform: rotate(360deg); } }
+
+/* ============================================================================
+   Toolbar / palette
+   ============================================================================ */
+.vs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 12px 20px;
+  background: var(--vs-surface);
+  border-bottom: 1px solid var(--vs-border);
+}
+.vs-toolbar__group-title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--vs-ink-3);
+  margin-bottom: 7px;
+}
+.vs-toolbar__items { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Toolbar chip. Shares .vs-node--<category> with the node card, so the same
+   --node-accent token tints both. */
+.vs-draggable {
+  --node-accent: var(--vs-cat-io);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 104px;
+  padding: 8px 12px;
+  border: 1px solid var(--vs-border);
+  border-left: 3px solid var(--node-accent);
+  border-radius: var(--vs-radius-sm);
+  background: var(--vs-surface);
+  color: var(--vs-ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: grab;
+  user-select: none;
+  box-shadow: var(--vs-shadow-sm);
+  transition: transform 0.08s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.vs-draggable:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--vs-shadow);
+  border-color: color-mix(in srgb, var(--node-accent) 50%, var(--vs-border));
+}
+.vs-draggable:active { cursor: grabbing; }
+.vs-draggable__icon {
+  display: inline-flex;
+  color: var(--node-accent);
+  background: color-mix(in srgb, var(--node-accent) 12%, white);
+  padding: 4px;
+  border-radius: var(--vs-radius-sm);
+}
+.vs-draggable__label { line-height: 1; }
+
+/* ============================================================================
+   ReactFlow chrome: canvas, controls, minimap, edges
+   ============================================================================ */
+.vs-canvas { flex: 1; min-height: 0; width: 100%; }
+
+.react-flow__attribution { display: none; }
+
+.react-flow__controls {
+  box-shadow: var(--vs-shadow);
+  border-radius: var(--vs-radius);
+  overflow: hidden;
+  border: 1px solid var(--vs-border);
+}
+.react-flow__controls-button {
+  background: var(--vs-surface);
+  border-bottom: 1px solid var(--vs-border);
+  color: var(--vs-ink-2);
+}
+.react-flow__controls-button:hover { background: var(--vs-surface-2); }
+
+.react-flow__minimap {
+  border-radius: var(--vs-radius);
+  border: 1px solid var(--vs-border);
+  box-shadow: var(--vs-shadow);
+  overflow: hidden;
+}
+
+.react-flow__edge-path { stroke: var(--vs-border-strong); stroke-width: 2; }
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path { stroke: var(--vs-brand); }
+.react-flow__arrowhead { fill: var(--vs-border-strong); }
+
+/* ============================================================================
+   Reduced motion
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  /* Stop the marching-ants edge animation. */
+  .react-flow__edge.animated .react-flow__edge-path { animation: none; }
+}
